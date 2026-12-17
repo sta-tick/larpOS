@@ -12,7 +12,16 @@ call print
 loop_keyboard:
 mov ah, 0x00
 int 0x16
+cmp al, 0x0D
+je print_newline
 mov ah, 0x0e
+int 0x10
+jmp loop_keyboard
+
+print_newline:
+mov ah, 0x0e
+int 0x10
+mov al, 0x0A
 int 0x10
 jmp loop_keyboard
 
