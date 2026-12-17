@@ -14,6 +14,8 @@ mov ah, 0x00
 int 0x16
 cmp al, 0x0D
 je print_newline
+cmp al, 0x08
+je print_delete
 mov ah, 0x0e
 int 0x10
 jmp loop_keyboard
@@ -22,6 +24,15 @@ print_newline:
 mov ah, 0x0e
 int 0x10
 mov al, 0x0A
+int 0x10
+jmp loop_keyboard
+
+print_delete:
+mov ah, 0x0e
+int 0x10
+mov al, ' '
+int 0x10
+mov al, 0x08
 int 0x10
 jmp loop_keyboard
 
